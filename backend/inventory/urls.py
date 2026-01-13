@@ -1,17 +1,12 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import (
-    VendorViewSet, IngredientViewSet, StockMovementViewSet,
-    RecipeViewSet, PurchaseOrderViewSet, VendorTransactionViewSet
-)
+from .views import ProductViewSet, CategoryViewSet, BrandViewSet, StockAdjustmentViewSet
 
 router = DefaultRouter()
-router.register(r'vendors', VendorViewSet)
-router.register(r'ingredients', IngredientViewSet)
-router.register(r'movements', StockMovementViewSet)
-router.register(r'recipes', RecipeViewSet)
-router.register(r'purchase-orders', PurchaseOrderViewSet)
-router.register(r'vendor-transactions', VendorTransactionViewSet)
+router.register(r'products', ProductViewSet)
+router.register(r'categories', CategoryViewSet)
+router.register(r'brands', BrandViewSet)
+router.register(r'stock-adjustments', StockAdjustmentViewSet)
 
 urlpatterns = [
     path('', include(router.urls)),

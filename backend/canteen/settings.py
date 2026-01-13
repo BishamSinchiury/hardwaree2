@@ -26,15 +26,15 @@ INSTALLED_APPS = [
     "drf_yasg",
     "corsheaders",
     # Local apps
-    "accounts",
-    "menu",
-    "transactions",
-    "ledger",
-    "audit",
-    "reports",
-    "initial_data",
-    "core",
+    "sales",
+    "purchases",
+    "tax",
+    "accounting",
     "inventory",
+    "accounts",
+    "audit", 
+    "reports", 
+    "core",
 ]
 
 MIDDLEWARE = [
@@ -74,13 +74,18 @@ WSGI_APPLICATION = "canteen.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "canteen_db",
+        "NAME": "hardware_store_db",
         "USER": "canteen_user",
         "PASSWORD": "canteen@1011",
         "HOST": "localhost",
         "PORT": "5432",
     }
 }
+
+import sys
+if 'test' in sys.argv:
+    DATABASES['default']['USER'] = 'postgres'
+    DATABASES['default']['PASSWORD'] = 'Bisham@0411'
 
 # If a DATABASE_URL env var is provided (e.g., from docker-compose), use it
 if os.environ.get('DATABASE_URL'):

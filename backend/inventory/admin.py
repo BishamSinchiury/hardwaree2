@@ -1,33 +1,26 @@
 from django.contrib import admin
-from .models import Vendor, Ingredient, StockMovement, Recipe, RecipeIngredient, PurchaseOrder, PurchaseOrderItem
+from .models import Category, Brand, Product, StockAdjustment
 
-class RecipeIngredientInline(admin.TabularInline):
-    model = RecipeIngredient
-    extra = 1
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('name', 'parent', 'slug')
+    search_fields = ('name',)
 
-@admin.register(Recipe)
-class RecipeAdmin(admin.ModelAdmin):
-    inlines = [RecipeIngredientInline]
+@admin.register(Brand)
+class BrandAdmin(admin.ModelAdmin):
+    list_display = ('name',)
 
-class PurchaseOrderItemInline(admin.TabularInline):
-    model = PurchaseOrderItem
-    extra = 1
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ('name', 'sku', 'price_display', 'current_stock', 'item_type')
+    search_fields = ('name', 'sku', 'barcode')
+    list_filter = ('item_type', 'category', 'brand')
+    
+    def price_display(self, obj):
+        return obj.selling_price
+    price_display.short_description = "Price"
 
-@admin.register(PurchaseOrder)
-class PurchaseOrderAdmin(admin.ModelAdmin):
-    inlines = [PurchaseOrderItemInline]
-    list_display = ('id', 'vendor', 'status', 'total_amount', 'created_at')
-    list_filter = ('status', 'vendor')
-
-@admin.register(Vendor)
-class VendorAdmin(admin.ModelAdmin):
-    list_display = ('name', 'contact_name', 'phone', 'is_active')
-
-@admin.register(Ingredient)
-class IngredientAdmin(admin.ModelAdmin):
-    list_display = ('name', 'unit', 'current_quantity', 'reorder_level')
-
-@admin.register(StockMovement)
-class StockMovementAdmin(admin.ModelAdmin):
-    list_display = ('ingredient', 'movement_type', 'quantity', 'reason', 'timestamp')
-    list_filter = ('movement_type', 'reason')
+@admin.register(StockAdjustment)
+class StockAdjustmentAdmin(admin.ModelAdmin):
+    list_display = ('product', 'adjustment_type', 'quantity', 'reason', 'created_at')
+    list_filter = ('adjustment_type', 'reason')
